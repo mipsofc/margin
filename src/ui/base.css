@@ -1,0 +1,153 @@
+:root {
+  color-scheme: dark;
+  --base: #161618;
+  --text: #f5f4f1;
+  --accent: #ffbe72;
+  --danger: #ff7777;
+  --panel: color-mix(in srgb, var(--base), black 25%);
+  --layer: color-mix(in srgb, var(--base), var(--text) 6%);
+  --hover: color-mix(in srgb, var(--base), var(--text) 10%);
+  --active: color-mix(in srgb, var(--base), var(--accent) 12%);
+  --soft: rgb(245 244 241/0.74);
+  --muted: rgb(245 244 241/0.58);
+  --dim: rgb(245 244 241/0.22);
+  --radius: 8px;
+  --small: 4px;
+  --motion: 180ms ease-out;
+  font:
+    13px "DM Sans Variable",
+    sans-serif;
+  color: var(--text);
+  background: var(--base);
+  user-select: none;
+}
+* {
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: var(--dim) transparent;
+}
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  outline: none;
+  padding: 0;
+}
+button,
+.field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  height: 34px;
+  border-radius: var(--radius);
+  transition:
+    background var(--motion),
+    color var(--motion);
+  white-space: nowrap;
+}
+button {
+  cursor: pointer;
+  justify-content: center;
+  font-weight: 550;
+  color: var(--soft);
+}
+button:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
+}
+button:hover:enabled {
+  background: var(--hover);
+  color: var(--text);
+}
+button:disabled {
+  opacity: 0.32;
+  cursor: default;
+}
+button.icon {
+  width: 34px;
+  padding: 0;
+}
+button.selected,
+button.selected:hover {
+  background: var(--active);
+  color: var(--accent);
+}
+button.primary,
+button.primary:hover {
+  background: var(--accent);
+  color: var(--base);
+}
+button.primary:hover {
+  filter: brightness(1.08);
+}
+button.danger,
+button.danger:hover {
+  color: var(--danger);
+}
+.field {
+  background: var(--layer);
+  color: var(--muted);
+}
+input {
+  min-width: 0;
+  width: 100%;
+  color: var(--text);
+}
+::placeholder {
+  color: var(--muted);
+}
+.scroll {
+  overflow: auto;
+  min-height: 0;
+  mask-image: linear-gradient(
+    transparent,
+    #000 var(--top, 0px),
+    #000 calc(100% - var(--bottom, 0px)),
+    transparent
+  );
+}
+.menu,
+dialog {
+  background: var(--layer);
+  border: 0;
+  border-radius: var(--radius);
+  padding: 8px;
+  color: var(--text);
+  animation: appear var(--motion);
+}
+.menu {
+  position: fixed;
+  width: 170px;
+  z-index: 4;
+  outline: 1px solid var(--dim);
+}
+.menu button,
+nav button {
+  width: 100%;
+  justify-content: flex-start;
+}
+dialog::backdrop {
+  background: rgb(0 0 0/0.55);
+}
+dialog {
+  width: 480px;
+  padding: 24px;
+}
+h2 {
+  font-size: 20px;
+  margin: 0;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion: 65ms linear;
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "productName": "Margin",
+  "version": "0.1.0",
+  "identifier": "app.margin.notes",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:5173",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Margin",
+        "width": 1120,
+        "height": 750,
+        "minWidth": 680,
+        "minHeight": 480,
+        "decorations": false,
+        "backgroundColor": "#161618"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "icon": [
+      "icons/icon.ico",
+      "icons/icon.png"
+    ]
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEVFN0QxNjhFRkYyNzUzMUMKUldRY1V5Zi9qaFo5N3UxVkFBWUI2NFFiMHFXU3ovVVdRSXdzYWNMQWpwcC83eHdsNmNvUzNpNkoK",
+      "requireSignedVersion": true,
+      "endpoints": [
+        "https://github.com/mipsofc/margin/releases/latest/download/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
+      }
+    }
+  }
+}
